@@ -7,24 +7,32 @@ the operating system's built-in USB audio driver binds to it.
 ## What you get
 
 - USB Audio Class 1, 2 channels, 24-bit, 44.1 kHz and 48 kHz
-- Separate capture and playback streaming interfaces
-- Analogue and S/PDIF input endpoints, line output endpoint
+- Playback only for now: no capture interface is advertised, so the
+  analogue and S/PDIF inputs do not appear as recording devices yet
+- Line/headphone output endpoint
 - Based on Digidesign firmware v22, so units on older firmware also pick up
   the v22 fixes (including the white-noise burst fix for firmware below 0.22)
 
 ## Tested
 
-- Windows 10, built-in `usbaudio` driver: device starts cleanly, playback
-  confirmed at 48 kHz with test tones, left and right channels correct.
-- Capture, macOS and other Windows versions: not yet tested. Reports welcome.
+- macOS 26.6.2 on Apple Silicon: playback confirmed at 48 kHz, music
+  playing through the Mbox with the built-in driver.
+- Windows 10, built-in `usbaudio` driver: playback confirmed at 48 kHz
+  with an earlier build of this firmware. This exact image still needs a
+  Windows retest.
+- Capture is not working yet and is not advertised in this image.
 
 ## Files
 
 - `firmware/mbox1-uac.bin` - patched firmware image (8192 bytes)
-  SHA-256 `39a006ebaeea672ab32c2fcd2cfc501cf34d40c8f21939a8749b8572adc813c9`
+  SHA-256 `c1413ece862c53f9e90948a77538012a7c231f548700b54aa68965384f868178`
 - `firmware/mbox1-stock-v22.bin` - stock Digidesign v22 image, for reverting
   SHA-256 `db7be56f3fd2e65726dde13521c0c2a7283d2493281e85048f3cba28ef90c6a6`
 - `tools/mbox_dfu.py` - probe / detach / flash tool (Python 3, PyUSB)
+- `tools/mbox_mac_flash.swift` - detach / flash tool for macOS (Swift,
+  no install needed): `swift tools/mbox_mac_flash.swift detach firmware/mbox1-uac.bin`,
+  unplug/replug, then `swift tools/mbox_mac_flash.swift flash firmware/mbox1-uac.bin`,
+  unplug/replug again
 - `tools/winusb/` - Windows WinUSB driver package used to talk to the device
   during flashing (self-signed, installed with `install_winusb.ps1` as admin)
 
