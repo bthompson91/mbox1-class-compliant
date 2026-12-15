@@ -1,0 +1,37 @@
+[Version]
+Signature="$Windows NT$"
+Class=USB
+ClassGuid={36FC9E60-C465-11CF-8056-444553540000}
+Provider=%Provider%
+CatalogFile=mbox_winusb.cat
+DriverVer=12/15/2026,1.0.0.0
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64
+
+[Models.NTamd64]
+%MboxRuntime%=WinUSB_Install, USB\VID_0DBA&PID_1000&MI_00
+%MboxDFU%=WinUSB_Install, USB\VID_0DBA&PID_1001
+%MboxDFU%=WinUSB_Install, USB\VID_0DBA&PID_1001&MI_00
+%MboxDFU%=WinUSB_Install, USB\VID_FFFF&PID_FFFE
+%MboxDFU%=WinUSB_Install, USB\VID_FFFF&PID_FFFE&MI_00
+
+[WinUSB_Install]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[WinUSB_Install.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[WinUSB_Install.HW]
+AddReg=WinUSB_AddReg
+
+[WinUSB_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{0DBA1000-1001-4D42-8000-000000000001}"
+
+[Strings]
+Provider="Mbox DFU"
+MboxRuntime="Digidesign Mbox (WinUSB DFU access)"
+MboxDFU="Digidesign Mbox DFU (WinUSB)"
